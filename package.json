@@ -20,8 +20,8 @@
   },
   "packageManager": "pnpm@12.21.0",
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@types/node": "^26.6.6",
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^26.6.11",
     "fuse.js": "^7.5.0",
     "juxtaposejs": "^1.1.6",
     "playwright": "^1.65.1",
