@@ -120,12 +120,14 @@ html {
 /* Headings */
 
 h1 {
-  font-size: 32px;
-  line-height: calc(2 * var(--lh));
+  font-size: 48px;
+  line-height: calc(3 * var(--lh));
   color: var(--bright);
 }
 
 h2 {
+  font-size: 32px;
+  line-height: calc(2 * var(--lh));
   margin-top: var(--lh);
   background: color-mix(in srgb, var(--purple) 22%, var(--bg));
   color: var(--bright);
@@ -133,6 +135,19 @@ h2 {
 
 h3 {
   color: var(--ember);
+}
+
+/* Phones fit about a dozen big letters per line, so titles wrap into towers */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 32px;
+    line-height: calc(2 * var(--lh));
+  }
+
+  h2 {
+    font-size: 16px;
+    line-height: var(--lh);
+  }
 }
 
 /*

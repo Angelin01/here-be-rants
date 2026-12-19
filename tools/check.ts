@@ -337,23 +337,25 @@ function visibleRows(): { title: string; date: string }[] {
     .map(row => ({ title: row.querySelector('a')!.textContent!.trim(), date: row.querySelector('time')?.textContent ?? '' }));
 }
 
-// Expectations follow the posts in content/, the kitchen sink is a draft but check runs with drafts
+// Searches only expect the kitchen sink, a draft, but check runs with drafts
 async function searchOk(browser: Browser, name: string): Promise<boolean> {
-  const SEARCHES: [string, string[]][] = [
-    ['zola', ['Hello, Zola']],
-    ['kitchn', ['Kitchen sink']],
-    // Only in the kitchen sink's lists, so this proves the body is searched too. Zola leaves code blocks out of the index
-    ['carp', ['Kitchen sink']],
-    ['no such rant anywhere', []],
-    ['', ['Hello, Zola', 'Kitchen sink']],
-  ];
   const width = WIDTHS[WIDTHS.length - 1];
   const context = await browser.newContext({ viewport: { width, height: VIEWPORT_HEIGHT }, colorScheme: 'dark' });
   const page = await context.newPage();
   const problems: string[] = [];
 
   await page.goto(BASE + '/');
-  for (const [query, expected] of SEARCHES) {
+  // Real posts come and go, so clearing the search only has to bring back whatever was listed before
+  const listing = (await page.evaluate(visibleRows)).map(row => row.title);
+  const searches: [string, string[]][] = [
+    ['kitchn', ['Kitchen sink']],
+    // Only in the kitchen sink's lists, so this proves the body is searched too. Zola leaves code blocks out of the index
+    ['carp', ['Kitchen sink']],
+    ['no such rant anywhere', []],
+    ['', listing],
+  ];
+
+  for (const [query, expected] of searches) {
     await page.fill('#search', query);
     // The first search fetches the index, so give the rows a moment to show up
     let rows = await page.evaluate(visibleRows);
