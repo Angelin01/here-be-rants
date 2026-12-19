@@ -1,5 +1,5 @@
 +++
-title = "Working title for packwiz"
+title = "DevOps-ing my Minecraft modpack"
 draft = true
 date = 2026-12-18
 [taxonomies]
