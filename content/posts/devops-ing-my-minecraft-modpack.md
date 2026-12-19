@@ -245,7 +245,7 @@ And done, preserved flags are preserved at the correct preservation moment.
 ## Shipping the Pack
 
 Hosting the packwiz files is easy, about 5 minutes of work in a GHA workflow, deploying to GitHub Pages and you are
-done. Maybe you'd rather deploy to GitLab Pages, or Cloudflare Pages, or <insert vendor name> Pages, it all works.
+done. Maybe you'd rather deploy to GitLab Pages, or Cloudflare Pages, or \<insert vendor name> Pages, it all works.
 
 But that still does not make setup simple! Even if we do that, our players would still have to:
 - Install a launcher
@@ -363,7 +363,7 @@ link.
 And we can include the default server in that file too, it's a tiny `dat` file, so people don't even have to ask what
 address they are connecting to.
 
-As a bonus, since it's so tiny, you can now create said zip in your CI pipeline, the same one that publishes to <insert
+As a bonus, since it's so tiny, you can now create said zip in your CI pipeline, the same one that publishes to \<insert
 vendor here> Pages. Yes, of course I built proper CI/CD, what kind of DevOps do you take me for?
 
 ## Results
@@ -385,7 +385,7 @@ what it looks like...
 It's not perfect, by any means, but it did the trick. Setup is now "install Prism, pick your pack variant, paste the
 link in Prism's import, and you are good to go!"
 
-Now, someone might suggest: "why not publish this pack to <insert platform here>?" Brother! It's a tiny pack made for
+Now, someone might suggest: "why not publish this pack to \<insert platform here>?" Brother! It's a tiny pack made for
 a few friends. No, I'm not going through the bureaucracy. This was much more fun to build.
 
 ## Conclusions
