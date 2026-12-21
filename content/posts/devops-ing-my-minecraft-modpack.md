@@ -218,8 +218,9 @@ to do is `cat preserve.txt overlays/<name>/preserve.txt`.
 A bit of extra logic in `pack.sh` to handle it...
 
 ```shell
-apply_preserve() {
+sync_preserve() {
 	local file
+	sed -i '/^preserve = true$/d' dist/index.toml
 	# Overlays may list the same file twice, and some have no list at all
 	cat "$@" 2>/dev/null | sort -u | while read -r file; do
 		sed -i "s|^file = \"$file\"$|&\npreserve = true|" dist/index.toml
@@ -233,7 +234,7 @@ build() {
 	for overlay in "$@"; do
 		lists+=("overlays/$overlay/preserve.txt")
 	done
-	apply_preserve "${lists[@]}"
+	sync_preserve "${lists[@]}"
 
 	# pack.toml stores the index hash, so refresh again after touching it
 	( cd dist && packwiz refresh )
